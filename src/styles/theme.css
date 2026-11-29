@@ -1,1 +1,305 @@
+/* ==========================================================================
+   CONNECT. — DESIGN SYSTEM & THEME TOKENS
+   Style: Clean Dark Glassmorphism + Light Theme Support (Mobile-First)
+   ========================================================================== */
 
+:root,
+[data-theme='dark'] {
+  /* Core Brand & Surface Palette */
+  --bg-app: #080d1b;          /* Deep Navy */
+  --bg-surface: #111a30;      /* Secondary Navy */
+  --bg-glass: rgba(17, 26, 48, 0.78);
+  --bg-glass-elevated: rgba(24, 36, 66, 0.88);
+  --bg-surface-muted: #18233e;
+  --bg-hover: rgba(145, 133, 255, 0.1);
+
+  /* Accent & Status Colors */
+  --accent-primary: #5147e8;  /* Indigo */
+  --accent-secondary: #9185ff;/* Purple */
+  --accent-soft: rgba(81, 71, 232, 0.18);
+  --accent-text: #a59bff;
+
+  --text-primary: #f5f6ff;    /* White */
+  --text-secondary: #a7b0c5;  /* Soft Text */
+  --text-muted: #7c87a1;
+  --text-on-accent: #f5f6ff;
+
+  --status-online: #35d6a0;   /* Online Green */
+  --status-online-soft: rgba(53, 214, 160, 0.15);
+  --status-error: #f16b83;    /* Error Red */
+  --status-error-soft: rgba(241, 107, 131, 0.15);
+  --status-warning: #f5b95f;
+
+  /* Borders & Subtle Elevation */
+  --border-subtle: rgba(167, 176, 197, 0.14);
+  --border-strong: rgba(145, 133, 255, 0.34);
+  --focus-ring: rgba(145, 133, 255, 0.45);
+  --shadow-card: 0 8px 24px rgba(4, 7, 16, 0.35);
+  --shadow-floating: 0 12px 28px rgba(4, 7, 16, 0.45);
+
+  /* Lightweight Glass Control */
+  --glass-blur: 10px;
+}
+
+[data-theme='light'] {
+  --bg-app: #f3f5fb;
+  --bg-surface: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.85);
+  --bg-glass-elevated: rgba(255, 255, 255, 0.94);
+  --bg-surface-muted: #ebeff8;
+  --bg-hover: rgba(81, 71, 232, 0.06);
+
+  --accent-primary: #5147e8;
+  --accent-secondary: #6d62f0;
+  --accent-soft: rgba(81, 71, 232, 0.1);
+  --accent-text: #4339d8;
+
+  --text-primary: #0f162a;
+  --text-secondary: #525d78;
+  --text-muted: #7a859e;
+  --text-on-accent: #ffffff;
+
+  --status-online: #16a374;
+  --status-online-soft: rgba(22, 163, 116, 0.12);
+  --status-error: #d94862;
+  --status-error-soft: rgba(217, 72, 98, 0.12);
+  --status-warning: #c98318;
+
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(81, 71, 232, 0.28);
+  --focus-ring: rgba(81, 71, 232, 0.28);
+  --shadow-card: 0 8px 20px rgba(15, 23, 42, 0.05);
+  --shadow-floating: 0 10px 24px rgba(15, 23, 42, 0.08);
+
+  --glass-blur: 8px;
+}
+
+/* ==========================================================================
+   LAYOUT, TYPOGRAPHY & RADIUS TOKENS
+   ========================================================================== */
+
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Oxygen, Ubuntu, Cantarell, sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  --header-height: 58px;
+  --bottom-nav-height: 64px;
+  --container-max: 640px;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  --transition-fast: 150ms ease;
+}
+
+/* ==========================================================================
+   BASE RESET & MOBILE-FIRST RULES
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* ==========================================================================
+   REUSABLE GLASS & UI UTILITIES
+   ========================================================================== */
+
+.glass-card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.glass-panel {
+  background: var(--bg-glass-elevated);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.app-shell {
+  min-height: 100dvh;
+  width: 100%;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+}
+
+.page-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--space-4);
+  padding-bottom: calc(var(--bottom-nav-height) + var(--safe-bottom) + var(--space-5));
+}
+
+.badge-online {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--status-online-soft);
+  color: var(--status-online);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-online::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  background-color: var(--accent-primary);
+  color: var(--text-on-accent);
+  font-weight: 600;
+  font-size: 14px;
+  transition: background-color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-secondary);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface-muted);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-weight: 500;
+  font-size: 14px;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--status-error-soft);
+  border: 1px solid rgba(241, 107, 131, 0.35);
+  color: var(--status-error);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   LOW-END DEVICE & REDUCED MOTION SAFEGUARDS
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .page-container {
+    padding: var(--space-6);
+    padding-bottom: calc(var(--bottom-nav-height) + var(--safe-bottom) + var(--space-6));
+  }
+}
